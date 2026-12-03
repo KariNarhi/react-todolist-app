@@ -1,32 +1,96 @@
-* {
-  box-sizing: border-box;
+/* App-specific styles; the shared palette comes from gta-vi-theme.css. */
+
+.app-card,
+.todo-item {
+  background: rgba(59, 20, 107, 0.55);
+  border: 1px solid rgba(201, 52, 155, 0.6);
+  border-radius: 0.75rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.app-card {
+  padding: 1.25rem 1.5rem;
+}
+
+.app-nav .nav-link {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.app-nav .nav-link:hover,
+.app-nav .nav-link:focus,
+.app-nav .nav-link.active {
+  color: var(--warm-yellow);
+}
+
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
   margin: 0;
   padding: 0;
 }
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.4;
+.todo-item {
+  padding: 0.85rem 1.1rem;
+  transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
-a {
-  color: #333;
-  text-decoration: none;
+.todo-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--warm-yellow);
 }
 
-.container {
-  padding: 0 1rem;
+.todo-title {
+  overflow-wrap: anywhere;
 }
 
-.btn {
-  display: inline-block;
-  border: none;
-  background: #555;
-  color: #fff;
-  padding: 7px 20px;
+.todo-item.is-done .todo-title {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.form-check-input.app-check {
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: 0;
+  flex-shrink: 0;
   cursor: pointer;
+  background-color: rgba(59, 20, 107, 0.75);
+  border: 2px solid var(--magenta);
 }
 
-.btn:hover {
-  background: #666;
+.form-check-input.app-check:checked {
+  background-image: linear-gradient(135deg, var(--coral-pink), var(--orange));
+  border-color: var(--orange);
+}
+
+.form-check-input.app-check:focus {
+  border-color: var(--warm-yellow);
+  box-shadow: 0 0 0 0.2rem rgba(255, 180, 88, 0.35);
+}
+
+.btn-delete {
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+  font-size: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .todo-item {
+    transition: none;
+  }
+  .todo-item:hover {
+    transform: none;
+  }
 }
